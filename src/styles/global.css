@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-noite: #150a20;
+  --color-ameixa: #28113f;
+  --color-prata: #ebe4f3;
+  --color-cobre: #ea7a3b;
+  --font-sans: 'Bricolage Grotesque Variable', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-noite font-sans text-prata antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Metal do logo: violeta, rosado, cobre e brilho claro */
+.metal {
+  display: inline-block;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+  color: transparent;
+  background: linear-gradient(100deg, #c79bf5, #9a63e0 22%, #c9798f 48%, #f0824a 72%, #ffe6d0 90%, #f5a877);
+  background-clip: text;
+}
+
+.botao-metal {
+  color: #fff;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(100deg, #7d47c8, #562672 32%, #98425f 64%, #bd4f2a) padding-box,
+    linear-gradient(100deg, #d9b3ff, #a86be0 30%, #fff1e4 62%, #ffb27a) border-box;
+}
+
+.botao-metal:hover {
+  background:
+    linear-gradient(100deg, #8c55d8, #6b3389 32%, #a54a68 64%, #c4532d) padding-box,
+    linear-gradient(100deg, #fff, #fff) border-box;
+}
